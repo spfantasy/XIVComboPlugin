@@ -1,9 +1,13 @@
 {
   "Name": "XIV Combo (CN)",
-  "Author": "Attick, daemitus, Khayle; CN fork by MeowZWR",
+  "Author": "Attick, daemitus, Khayle; CN fork",
   "Description": "This plugin condenses combos and mutually exclusive abilities onto a single button. /pcombo to open menu. CN fork: fixes UnsupportedLanguageException (language value None) when opening the config window on the Chinese client.",
-  "RepoUrl": "https://github.com/spfantasy/XivComboPlugin",
-  "Punchline": "PvP, but in PvE! (国服修复版)",
+  "Punchline": "PvP, but in PvE! 国服修复版",
+  "InternalName": "XIVComboV20261128",
+  "AssemblyVersion": "2.0.15.3",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "RepoUrl": "https://github.com/spfantasy/XIVComboPlugin",
   "Tags": [ "Combo", "XIVCombo", "pcombo" ],
   "AcceptsFeedback": false
 }
