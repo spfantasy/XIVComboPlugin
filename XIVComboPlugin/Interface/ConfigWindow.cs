@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
 
+using Dalamud.Game;
 using Dalamud.Interface;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Style;
@@ -12,6 +13,7 @@ using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using Dalamud.Utility;
 using Dalamud.Bindings.ImGui;
+using Lumina.Excel.Exceptions;
 using Lumina.Excel.Sheets;
 using XIVCombo.Attributes;
 using XIVCombo.Combos;
@@ -920,24 +922,44 @@ public class ConfigWindow : Window
         if (skillID > 60000)
             return String.Empty;
 
-        Language language = (Language)Service.ClientState.ClientLanguage + 1;
-        if (language != Language.English)
-        {
-            var enActionList = Service.DataManager.GameData.Excel.GetSheet<Action>(Language.English);
-            var enSkill = enActionList.GetRow(skillID);
-            var level = enSkill.ClassJobLevel != 0 ? $" (lvl {enSkill.ClassJobLevel})" : string.Empty;
-            var actionList = Service.DataManager.GameData.Excel.GetSheet<Action>(language);
-            var skill = actionList.GetRow(skillID);
-            return $"{skill.Name}\n{enSkill.Name}{level}";
-        }
-        else
-        {
-            var actionList = Service.DataManager.GameData.Excel.GetSheet<Action>(language);
-            var skill = actionList.GetRow(skillID);
-            var level = skill.ClassJobLevel != 0 ? $" (lvl {skill.ClassJobLevel})" : string.Empty;
-            return $"{skill.Name}{level}";
-        }
+        // Never request an explicit language here.
+        // On the CN client ClientState.ClientLanguage is a value the Lumina Language enum does not
+        // define, so the old "(Language)ClientLanguage + 1" arithmetic produced Language.None, and a
+        // hardcoded Language.English lookup fails as well because the CN client ships no English
+        // excel block - Lumina then falls back to Language.None internally and throws
+        // UnsupportedLanguageException. Passing no language makes Lumina use ExcelModule.Language,
+        // which is always a language the sheets support.
+        var skill = Service.DataManager.GameData.Excel.GetSheet<Action>().GetRow(skillID);
+        var level = skill.ClassJobLevel != 0 ? $" (lvl {skill.ClassJobLevel})" : string.Empty;
 
+        return TryGetEnglishSkillName(skillID, out var englishName)
+                   ? $"{skill.Name}\n{englishName}{level}"
+                   : $"{skill.Name}{level}";
+    }
+
+    /// <summary>
+    /// Returns the English name of an action, when the client actually ships English excel data.
+    /// </summary>
+    /// <param name="skillID">ID of the skill.</param>
+    /// <param name="name">English name of the skill, if available.</param>
+    /// <returns>True when an English name is available.</returns>
+    private static bool TryGetEnglishSkillName(uint skillID, out string name)
+    {
+        name = string.Empty;
+
+        if (Service.ClientState.ClientLanguage == ClientLanguage.English)
+            return false;
+
+        try
+        {
+            name = Service.DataManager.GameData.Excel.GetSheet<Action>(Language.English).GetRow(skillID).Name.ExtractText();
+            return !string.IsNullOrEmpty(name);
+        }
+        catch (UnsupportedLanguageException)
+        {
+            // The client has no English excel block; fall back to the localized name only.
+            return false;
+        }
     }
 
     /// <summary>
@@ -949,9 +971,8 @@ public class ConfigWindow : Window
         if (skillID > 60000)
             return String.Empty;
 
-        Language language = (Language)Service.ClientState.ClientLanguage + 1;
-        var statusList = Service.DataManager.GameData.Excel.GetSheet<Status>(language);
-        var status = statusList.GetRow(skillID);
+        // See GetSkillName: let Lumina resolve the sheet language instead of computing one.
+        var status = Service.DataManager.GameData.Excel.GetSheet<Status>().GetRow(skillID);
         return status.Name.ExtractText();
 
     }
