@@ -10,4 +10,6 @@
   "RepoUrl": "https://github.com/spfantasy/XIVComboPlugin",
   "Tags": [ "Combo", "XIVCombo", "pcombo" ],
   "AcceptsFeedback": false
+,
+  "IconUrl": "https://static.meowrs.com/Plugins/XIVComboV20261128/icon.png"
 }
