@@ -35,9 +35,9 @@
     <!-- Must match InternalName in the plugin manifest, Dalamud loads <InternalName>.dll -->
     <AssemblyName>XIVComboV20261128</AssemblyName>
     <RootNamespace>XIVCombo</RootNamespace>
-    <Version>2.0.15.4</Version>
-    <AssemblyVersion>2.0.15.4</AssemblyVersion>
-    <FileVersion>2.0.15.4</FileVersion>
+    <Version>2.0.15.5</Version>
+    <AssemblyVersion>2.0.15.5</AssemblyVersion>
+    <FileVersion>2.0.15.5</FileVersion>
 
     <DalamudLibPath Condition="'$(DalamudLibPath)' == ''">$(APPDATA)\XIVLauncherCN\addon\Hooks\dev\</DalamudLibPath>
   </PropertyGroup>

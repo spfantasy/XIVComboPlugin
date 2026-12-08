@@ -4,11 +4,11 @@
   "Description": "This plugin condenses combos and mutually exclusive abilities onto a single button. /pcombo to open menu. CN fork: fixes UnsupportedLanguageException (language value None) when opening the config window on the Chinese client.",
   "Punchline": "PvP, but in PvE! 国服修复版",
   "InternalName": "XIVComboV20261128",
-  "AssemblyVersion": "2.0.15.4",
+  "AssemblyVersion": "2.0.15.5",
   "ApplicableVersion": "any",
   "DalamudApiLevel": 15,
   "RepoUrl": "https://github.com/spfantasy/XIVComboPlugin",
   "Tags": [ "Combo", "XIVCombo", "pcombo" ],
   "AcceptsFeedback": false,
-  "IconUrl": "https://static.meowrs.com/Plugins/XIVComboV20261128/icon.png"
+  "IconUrl": "https://raw.githubusercontent.com/spfantasy/XIVComboPlugin/master/docs/icon.png"
 }
